@@ -39,7 +39,7 @@ export default function JobDescriptionInput() {
   return (
     <div className="space-y-4">
       <div>
-        <label className="mb-2 block text-sm font-medium text-slate-700">
+        <label className="mb-2 block text-sm font-bold text-dark">
           Job Description
         </label>
         <textarea
@@ -47,15 +47,15 @@ export default function JobDescriptionInput() {
           onChange={(e) => setJobDescription(e.target.value)}
           placeholder="Paste the job description here..."
           rows={4}
-          className="w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 resize-y"
+          className="w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-3 text-sm text-dark placeholder:text-gray-400 transition-all focus:border-pink focus:outline-none focus:ring-2 focus:ring-pink/20 resize-y"
         />
         {jobDescription && (
-          <p className="mt-1 text-xs text-slate-400">{jobDescription.length} characters</p>
+          <p className="mt-1 text-xs text-gray-400">{jobDescription.length} characters</p>
         )}
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium text-slate-700">
+        <label className="mb-2 block text-sm font-bold text-dark">
           Company Website
         </label>
         <div className="flex gap-2">
@@ -68,21 +68,25 @@ export default function JobDescriptionInput() {
               setFetchError(null);
             }}
             placeholder="https://company.com"
-            className="flex-1 rounded-xl border-2 border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="flex-1 rounded-xl border-2 border-gray-200 bg-white px-4 py-2.5 text-sm text-dark placeholder:text-gray-400 transition-all focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/20"
           />
           <button
             onClick={handleFetchCompany}
             disabled={!companyUrl.trim() || isFetching}
-            className="rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className={`rounded-xl px-5 py-2.5 text-sm font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
+              companyFetched
+                ? 'bg-cyan-light text-cyan'
+                : 'bg-blue text-white hover:opacity-90'
+            }`}
           >
             {isFetching ? 'Fetching...' : companyFetched ? 'Fetched' : 'Fetch Info'}
           </button>
         </div>
         {companyFetched && (
-          <p className="mt-1 text-xs text-emerald-600">Company information loaded</p>
+          <p className="mt-1 text-xs text-cyan font-medium">Company information loaded</p>
         )}
         {fetchError && (
-          <p className="mt-1 text-xs text-red-600">{fetchError}</p>
+          <p className="mt-1 text-xs text-coral font-medium">{fetchError}</p>
         )}
       </div>
     </div>

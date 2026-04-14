@@ -9,16 +9,16 @@ interface CategorySelectorProps {
   onDifficultyChange: (d: Difficulty) => void;
 }
 
-const categories: { value: QuestionCategory; label: string; description: string }[] = [
-  { value: 'behavioral', label: 'Behavioral', description: 'STAR method questions' },
-  { value: 'case', label: 'Case Study', description: 'Business scenario analysis' },
-  { value: 'situational', label: 'Situational', description: 'Hypothetical scenarios' },
+const categories: { value: QuestionCategory; label: string; description: string; color: string; activeColor: string }[] = [
+  { value: 'behavioral', label: 'Behavioral', description: 'STAR method questions', color: 'border-cyan/30 hover:border-cyan', activeColor: 'border-cyan bg-cyan-light ring-1 ring-cyan' },
+  { value: 'case', label: 'Case Study', description: 'Business scenario analysis', color: 'border-yellow/30 hover:border-yellow', activeColor: 'border-yellow bg-yellow-light ring-1 ring-yellow' },
+  { value: 'situational', label: 'Situational', description: 'Hypothetical scenarios', color: 'border-purple/30 hover:border-purple', activeColor: 'border-purple bg-purple-light ring-1 ring-purple' },
 ];
 
-const difficulties: { value: Difficulty; label: string; color: string }[] = [
-  { value: 'easy', label: 'Easy', color: 'bg-emerald-100 text-emerald-700 border-emerald-200' },
-  { value: 'medium', label: 'Medium', color: 'bg-amber-100 text-amber-700 border-amber-200' },
-  { value: 'hard', label: 'Hard', color: 'bg-red-100 text-red-700 border-red-200' },
+const difficulties: { value: Difficulty; label: string; activeColor: string }[] = [
+  { value: 'easy', label: 'Easy', activeColor: 'bg-cyan text-dark font-bold' },
+  { value: 'medium', label: 'Medium', activeColor: 'bg-yellow text-dark font-bold' },
+  { value: 'hard', label: 'Hard', activeColor: 'bg-coral text-white font-bold' },
 ];
 
 export default function CategorySelector({
@@ -30,36 +30,34 @@ export default function CategorySelector({
   return (
     <div className="space-y-6">
       <div>
-        <label className="mb-3 block text-sm font-medium text-slate-700">Question Type</label>
+        <label className="mb-3 block text-sm font-bold text-dark uppercase tracking-wider">Question Type</label>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {categories.map((c) => (
             <button
               key={c.value}
               onClick={() => onCategoryChange(c.value)}
               className={`rounded-xl border-2 p-4 text-left transition-all ${
-                category === c.value
-                  ? 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
+                category === c.value ? c.activeColor : `${c.color} bg-white`
               }`}
             >
-              <div className="font-medium text-slate-900">{c.label}</div>
-              <div className="mt-1 text-xs text-slate-500">{c.description}</div>
+              <div className="font-bold text-dark">{c.label}</div>
+              <div className="mt-1 text-xs text-gray-500">{c.description}</div>
             </button>
           ))}
         </div>
       </div>
 
       <div>
-        <label className="mb-3 block text-sm font-medium text-slate-700">Difficulty Level</label>
+        <label className="mb-3 block text-sm font-bold text-dark uppercase tracking-wider">Difficulty Level</label>
         <div className="flex gap-3">
           {difficulties.map((d) => (
             <button
               key={d.value}
               onClick={() => onDifficultyChange(d.value)}
-              className={`rounded-lg border px-5 py-2 text-sm font-medium transition-all ${
+              className={`rounded-full px-6 py-2.5 text-sm font-semibold transition-all ${
                 difficulty === d.value
-                  ? `${d.color} ring-1 ring-current`
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                  ? d.activeColor
+                  : 'border-2 border-gray-200 bg-white text-gray-500 hover:border-gray-300'
               }`}
             >
               {d.label}
